@@ -1,0 +1,99 @@
+@import './tokens';
+
+// Bootstrap variable overrides — keep this above the bootstrap import
+$primary: $sage;
+$body-color: $navy;
+$body-bg: $white;
+$font-family-sans-serif: $font-base;
+$enable-rounded: true;
+$btn-border-radius: 6px;
+$btn-padding-x: 1.4rem;
+$btn-padding-y: 0.65rem;
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+  xxl: 1200px
+);
+
+@import 'bootstrap/scss/bootstrap';
+
+html {
+  scroll-behavior: smooth;
+}
+
+html, body {
+  font-family: $font-base;
+  color: $navy;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+// Each main section fills the viewport. scroll-margin-top offsets the sticky nav for anchor jumps.
+.section-full {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  scroll-margin-top: 80px;
+}
+
+.section-pad {
+  padding: 80px 0;
+
+  @media (max-width: $bp-md) {
+    padding: 56px 0;
+  }
+}
+
+.btn-peach {
+  background: $peach;
+  color: $navy;
+  border: none;
+  font-weight: 600;
+
+  &:hover { background: darken($peach, 6%); color: $navy; }
+  &:focus-visible { outline: 2px solid $navy; outline-offset: 2px; }
+}
+
+.btn-sage {
+  background: $sage;
+  color: $white;
+  border: none;
+  font-weight: 600;
+
+  &:hover { background: darken($sage, 6%); color: $white; }
+  &:focus-visible { outline: 2px solid $navy; outline-offset: 2px; }
+}
+
+.btn-outline-navy {
+  background: transparent;
+  color: $navy;
+  border: 1.5px solid $navy;
+  font-weight: 600;
+
+  &:hover { background: $navy; color: $white; }
+}
+
+.eyebrow {
+  color: $sage;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-size: 1rem;
+  margin-bottom: 18px;
+}
+
+.section-title {
+  color: $navy;
+  font-weight: 700;
+  font-size: clamp(1.6rem, 2.4vw, 2.25rem);
+  margin-bottom: 16px;
+}
+
+.muted {
+  color: $muted;
+  line-height: 1.65;
+}

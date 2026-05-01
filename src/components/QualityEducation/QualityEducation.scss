@@ -1,0 +1,92 @@
+@import '../../styles/tokens';
+
+.quality {
+  background: $white;
+
+  > .container { width: 100%; }
+
+  &__header {
+    margin-bottom: 36px;
+  }
+
+  &__title {
+    color: $navy;
+    font-weight: 800;
+    font-size: clamp(1.4rem, 2vw, 1.7rem);
+    margin-bottom: 12px;
+  }
+
+  &__lead {
+    max-width: 600px;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  &__viewport {
+    overflow: hidden;
+  }
+
+  &__track {
+    display: flex;
+    transition: transform 0.4s ease;
+    margin: 0 -10px;
+  }
+
+  &__slide {
+    padding: 0 10px;
+    box-sizing: border-box;
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  &__nav {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid #e3e6ec;
+    background: $white;
+    color: $navy;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+
+    svg { width: 16px; height: 16px; }
+
+    &:hover:not(:disabled) {
+      background: $sage;
+      color: $white;
+      border-color: $sage;
+    }
+
+    &:disabled { opacity: 0.4; cursor: not-allowed; }
+  }
+
+  &__dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 0;
+    padding: 0;
+    background: #d6d9df;
+    transition: background 0.18s ease, transform 0.18s ease;
+
+    &.is-active {
+      background: $sage;
+      transform: scale(1.25);
+    }
+  }
+}
